@@ -1,0 +1,240 @@
+/* relaier: shared styles for every page */
+:root {
+  --anthracite: #2f3335;
+  --line: 1px;
+  --split: 40%;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #fff; }
+body {
+  position: relative;
+  background: #fff;
+  overflow-x: clip;
+  color: var(--anthracite);
+  font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+/* vertical line at 0.4 of the width, runs through every section */
+.vline {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: var(--split);
+  width: var(--line);
+  background: var(--anthracite);
+  z-index: 1;
+}
+/* each section is at least one page high, so the marks are
+   at least one page height apart */
+.section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 22vh;
+}
+/* left column: ends at the vertical line */
+.left {
+  width: var(--split);
+}
+.mark {
+  display: block;
+  text-align: right;
+  font-weight: 400;
+  font-size: clamp(4rem, 26vw, 30rem);
+  /* line box ends exactly on the text baseline (see .strut), so the
+     bottom gap is controlled by padding alone, like the right gap */
+  line-height: 0;
+  padding-right: 0.08em;
+  padding-bottom: 0.12em;
+  white-space: nowrap;
+}
+/* top navigation */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.4vw, 1.75rem) clamp(1rem, 3vw, 2.5rem);
+}
+.brand {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+.menu {
+  display: flex;
+  gap: clamp(0.9rem, 2.4vw, 2.25rem);
+  list-style: none;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.menu a { color: inherit; text-decoration: none; cursor: pointer; }
+.menu a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.strut {
+  display: inline-block;
+  width: 0;
+  height: 0.7em;
+}
+/* horizontal line below each mark, full window width */
+.hline {
+  height: var(--line);
+  background: var(--anthracite);
+  width: 100%;
+}
+/* description: below the horizontal line, right of the vertical line.
+   Its inset equals the gap between the mark and the lines (0.12 x mark size). */
+.desc {
+  margin-left: calc(var(--split) + var(--line));
+  padding: clamp(0.48rem, 3.12vw, 3.6rem);
+  max-width: 34em;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+  text-transform: lowercase;
+}
+/* footer: full-width horizontal line above, the fixed vertical line runs through */
+.footer {
+  border-top: var(--line) solid var(--anthracite);
+  display: flex;
+  align-items: baseline;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-transform: lowercase;
+}
+.footer > * {
+  padding: clamp(1rem, 2.4vw, 1.75rem) clamp(0.48rem, 3.12vw, 3.6rem);
+}
+.footer .copy {
+  flex: 0 0 var(--split);
+  text-align: right;
+}
+.footer .legal {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em clamp(0.9rem, 2.4vw, 2.25rem);
+  list-style: none;
+}
+.footer a { color: inherit; text-decoration: none; cursor: pointer; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+/* the wordmark on the start page: half the size of a model mark so it
+   fits left of the vertical line; the top margin makes up the height
+   difference so the horizontal line sits where it does on the other pages */
+.mark-word {
+  font-size: clamp(2rem, 13vw, 15rem);
+  margin-top: 0.82em;
+}
+/* about page: portrait sits where the mark sits on the other pages */
+.portrait {
+  width: 0.56em;
+  height: 0.7em;
+  display: inline-block;
+}
+/* about page: sections follow each other directly instead of a page apart */
+.flow { min-height: 100vh; min-height: 100svh; }
+.flow .section { min-height: 0; }
+.flow .section + .section { padding-top: clamp(3rem, 10vh, 7rem); padding-bottom: clamp(3rem, 10vh, 7rem); }
+/* legal pages (impressum, datenschutz): normal casing, placeholders in grey */
+.legal-text {
+  margin-left: calc(var(--split) + var(--line));
+  padding: clamp(0.48rem, 3.12vw, 3.6rem);
+  padding-bottom: clamp(3rem, 10vh, 7rem);
+  max-width: 36em;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.legal-text h2 {
+  font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.45em;
+  line-height: 1.2;
+  margin: 1.6em 0 0.4em;
+}
+.legal-text h2:first-child { margin-top: 0; }
+.legal-text p { margin: 0 0 0.8em; }
+.legal-text ul { margin: 0 0 0.8em 1.2em; }
+.legal-text a { color: inherit; }
+.legal-text .ph { color: #8a8f92; }
+/* row above the horizontal line: text left of the vertical, picture right of it,
+   both resting on the line with the same gap as the marks */
+.above {
+  display: flex;
+  align-items: flex-end;
+}
+.above .who {
+  flex: 0 0 var(--split);
+  min-width: 0;
+  text-align: right;
+  padding: 0 clamp(0.48rem, 3.12vw, 3.6rem) clamp(0.48rem, 3.12vw, 3.6rem) 0;
+}
+.above .pic {
+  font-size: clamp(4rem, 26vw, 30rem);
+  line-height: 0;
+  padding: 0 0 0.12em 0.12em;
+}
+.name {
+  font-weight: 400;
+  font-size: clamp(1.2rem, 6.5vw, 7.5rem);
+  line-height: 1;
+  /* pull the box up to the text baseline so the gap is measured from the letters */
+  margin-bottom: -0.18em;
+  text-transform: lowercase;
+}
+.links.stack { flex-direction: column; gap: 0.5em; }
+.links.stack a { white-space: normal; cursor: pointer; }
+/* start page: the horizontal line is drawn on a canvas so it can wave */
+.hline.wave { position: relative; }
+.hline.wave.is-live { background: transparent; }
+.hline.wave canvas {
+  position: absolute;
+  left: 0;
+  top: -40px;
+  width: 100%;
+  height: 81px;
+  display: block;
+  pointer-events: none;
+}
+a.brand { color: inherit; text-decoration: none; }
+/* same top inset as .desc; doubled class so it wins over the .links padding shorthand */
+.links.contact-links { padding-top: clamp(0.48rem, 3.12vw, 3.6rem); }
+/* links under the description, same inset */
+.links {
+  margin-left: calc(var(--split) + var(--line));
+  padding: 0 clamp(0.48rem, 3.12vw, 3.6rem) clamp(0.48rem, 3.12vw, 3.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 2em;
+  font-family: inherit;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.5;
+  text-transform: lowercase;
+}
+.links a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.links a::before { content: "> "; }
+.links a:not(.disabled):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.links a.disabled {
+  color: #b9bcbe;
+  text-decoration: none;
+  cursor: not-allowed;
+}
